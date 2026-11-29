@@ -1,0 +1,106 @@
+/* ===== 全体レイアウト ===== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  /* 画面の幅を使い切らず、中央に細めのカラムを置く */
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  padding: 160px 44px 40px;
+  background-color: #fff;
+}
+
+.container h1 {
+  margin: 0 0 40px;
+  text-align: center;
+  font-size: 2rem;
+}
+
+/* ===== 入力フォーム ===== */
+.number-form {
+  display: flex; /* 入力欄とボタンを横並びにする */
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.number-input {
+  flex: 1; /* 余った幅をすべて入力欄に使う */
+  padding: 16px 24px;
+  font-size: 1.1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.number-input:focus {
+  outline: none;
+  border-color: #333;
+}
+
+.add-button {
+  padding: 0 28px;
+  font-size: 1.1rem;
+  color: #fff;
+  background-color: #333;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background-color: #555;
+}
+
+/* ===== 一覧のヘッダー（件数 + クリアボタン） ===== */
+.list-header {
+  display: flex;
+  justify-content: space-between; /* 件数は左端、クリアは右端 */
+  align-items: center;
+  min-height: 28px; /* クリアボタンの表示/非表示で高さが変わらないようにする */
+  margin-bottom: 12px;
+}
+
+.list-count {
+  margin: 0;
+  color: #555;
+}
+
+.clear-button {
+  padding: 0;
+  font-size: 1rem;
+  color: #555;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ===== 数字の一覧 ===== */
+.list-box {
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.list-empty {
+  margin: 0;
+  color: #999;
+}
+
+.number-list {
+  display: flex; /* ← これで <li> が横一列に並ぶ */
+  flex-wrap: wrap; /* 幅に収まらなくなったら折り返す */
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none; /* 「・」などのマーカーを消す */
+}
+
+.number-item {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  background-color: #f0f0f0;
+  border-radius: 999px; /* 角を丸くしてカプセル型にする */
+}
