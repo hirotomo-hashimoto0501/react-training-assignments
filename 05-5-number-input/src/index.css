@@ -1,0 +1,17 @@
+/* ページ全体の共通スタイル（リセット + 背景色 + フォント） */
+:root {
+  font-family: system-ui, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  color: #222;
+  background-color: #fafafa;
+}
+
+body {
+  margin: 0;
+}
+
+/* padding を含めた幅で計算させ、レイアウトの計算をしやすくする */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
