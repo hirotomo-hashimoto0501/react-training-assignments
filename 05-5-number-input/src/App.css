@@ -1,0 +1,118 @@
+/* 全体レイアウト（04-react-todo と共通） */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 500px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.container h1 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+/* 入力エリア（04-react-todo と共通） */
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+}
+
+.input-area input:focus {
+  border-color: #4a90e2;
+}
+
+.input-area button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #4a90e2;
+  color: #fff;
+}
+
+.input-area button:hover {
+  background-color: #357abd;
+}
+
+/* 一覧のヘッダー（件数 + クリアボタン） */
+.list-header {
+  display: flex;
+  justify-content: space-between; /* 件数は左端、クリアは右端 */
+  align-items: center;
+  min-height: 34px; /* クリアボタンの表示/非表示で高さが変わらないようにする */
+  margin-bottom: 8px;
+}
+
+.list-count {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* クリアボタン（04-react-todo のキャンセルボタンと同じ灰色） */
+.clear-button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: #95a5a6;
+  color: #fff;
+}
+
+.clear-button:hover {
+  background-color: #7f8c8d;
+}
+
+/* 数字を表示する枠 */
+.list-box {
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.list-empty {
+  color: #999;
+}
+
+/* 数字の一覧（横一列） */
+.number-list {
+  display: flex; /* ← これで <li> が横一列に並ぶ */
+  flex-wrap: wrap; /* 幅に収まらなくなったら折り返す */
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none; /* 「・」などのマーカーを消す */
+}
+
+/* 各数字 */
+.number-item {
+  padding: 6px 14px;
+  font-size: 1rem;
+  color: #333;
+  background-color: #f0f0f0;
+  border-radius: 999px; /* 角を丸くしてカプセル型にする */
+}
