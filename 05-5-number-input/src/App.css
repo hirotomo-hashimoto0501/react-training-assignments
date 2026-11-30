@@ -1,106 +1,118 @@
-/* ===== 全体レイアウト ===== */
+/* 全体レイアウト（04-react-todo と共通） */
 .app {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  /* 画面の幅を使い切らず、中央に細めのカラムを置く */
+  align-items: flex-start;
+  padding: 40px 20px;
+  box-sizing: border-box;
 }
 
 .container {
+  max-width: 500px;
   width: 100%;
-  max-width: 800px;
-  padding: 160px 44px 40px;
   background-color: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .container h1 {
-  margin: 0 0 40px;
-  text-align: center;
-  font-size: 2rem;
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  color: #333;
 }
 
-/* ===== 入力フォーム ===== */
-.number-form {
-  display: flex; /* 入力欄とボタンを横並びにする */
-  gap: 12px;
-  margin-bottom: 40px;
+/* 入力エリア（04-react-todo と共通） */
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
-.number-input {
-  flex: 1; /* 余った幅をすべて入力欄に使う */
-  padding: 16px 24px;
-  font-size: 1.1rem;
+.input-area input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 1rem;
   border: 1px solid #ccc;
-  border-radius: 8px;
-}
-
-.number-input:focus {
+  border-radius: 4px;
   outline: none;
-  border-color: #333;
 }
 
-.add-button {
-  padding: 0 28px;
-  font-size: 1.1rem;
-  color: #fff;
-  background-color: #333;
+.input-area input:focus {
+  border-color: #4a90e2;
+}
+
+.input-area button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
+  background-color: #4a90e2;
+  color: #fff;
 }
 
-.add-button:hover {
-  background-color: #555;
+.input-area button:hover {
+  background-color: #357abd;
 }
 
-/* ===== 一覧のヘッダー（件数 + クリアボタン） ===== */
+/* 一覧のヘッダー（件数 + クリアボタン） */
 .list-header {
   display: flex;
   justify-content: space-between; /* 件数は左端、クリアは右端 */
   align-items: center;
-  min-height: 28px; /* クリアボタンの表示/非表示で高さが変わらないようにする */
-  margin-bottom: 12px;
+  min-height: 34px; /* クリアボタンの表示/非表示で高さが変わらないようにする */
+  margin-bottom: 8px;
 }
 
 .list-count {
-  margin: 0;
-  color: #555;
+  font-size: 0.9rem;
+  color: #666;
 }
 
+/* クリアボタン（04-react-todo のキャンセルボタンと同じ灰色） */
 .clear-button {
-  padding: 0;
-  font-size: 1rem;
-  color: #555;
-  background: none;
+  padding: 8px 16px;
+  font-size: 0.9rem;
   border: none;
-  text-decoration: underline;
+  border-radius: 4px;
   cursor: pointer;
+  background-color: #95a5a6;
+  color: #fff;
 }
 
-/* ===== 数字の一覧 ===== */
+.clear-button:hover {
+  background-color: #7f8c8d;
+}
+
+/* 数字を表示する枠 */
 .list-box {
-  padding: 24px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  text-align: left;
 }
 
 .list-empty {
-  margin: 0;
   color: #999;
 }
 
+/* 数字の一覧（横一列） */
 .number-list {
   display: flex; /* ← これで <li> が横一列に並ぶ */
   flex-wrap: wrap; /* 幅に収まらなくなったら折り返す */
-  gap: 12px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none; /* 「・」などのマーカーを消す */
 }
 
+/* 各数字 */
 .number-item {
-  padding: 10px 20px;
-  font-size: 1.2rem;
+  padding: 6px 14px;
+  font-size: 1rem;
+  color: #333;
   background-color: #f0f0f0;
   border-radius: 999px; /* 角を丸くしてカプセル型にする */
 }
