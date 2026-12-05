@@ -12,12 +12,13 @@ function NumberList() {
   // <NumberEntry[]> は「NumberEntry 型の配列」という型の指定。
   const [numbers, setNumbers] = useState<NumberEntry[]>([]);
 
-  // 数字に割り当てる連番ID。追加のたびに1ずつ増やして一意性を保証する
-  const [nextId, setNextId] = useState<number>(1);
-
   // 数字を追加する関数（NumberInput から呼ばれる）
   const handleAddNumber = (value: number): void => {
-    const newEntry: NumberEntry = { id: nextId, value };
+    // id は crypto.randomUUID() で作る。呼ぶたびに重複しない文字列が返るため、
+    // 「連番を数える state」を別に持つ必要がない。
+    // （連番を state で持つと、同じ描画の間に2回呼ばれたとき古い値を使ってしまい、
+    //   同じ id が2つできる恐れがある。UUID ならその心配がない）
+    const newEntry: NumberEntry = { id: crypto.randomUUID(), value };
 
     // 【重要】state の配列は直接変更してはいけない。
     //   NG: numbers.push(newEntry)  ← 元の配列を書き換えるだけで、React が変更に気づけず再描画されない
@@ -26,7 +27,6 @@ function NumberList() {
     // (prevNumbers) => ... の形（関数形式の更新）にすると、
     // 「更新直前の最新の配列」を受け取れるので、連続して呼ばれても取りこぼさない。
     setNumbers((prevNumbers) => [...prevNumbers, newEntry]);
-    setNextId((prevId) => prevId + 1);
   };
 
   // 入力された数字をすべて消す関数。空の配列で置き換えるだけ。
@@ -60,7 +60,7 @@ function NumberList() {
           <ul className="number-list">
             {numbers.map((entry) => (
               // key: React がリストの各要素を区別するための一意な値。
-              // 同じ数字を複数回入力できるため、数字ではなく連番の id を使う。
+              // 同じ数字を複数回入力できるため、数字ではなく UUID の id を使う。
               <NumberItem key={entry.id} entry={entry} />
             ))}
           </ul>
